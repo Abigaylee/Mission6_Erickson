@@ -1,0 +1,113 @@
+﻿html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+    margin-bottom: 60px;
+    background-image: url('../images/download (25).jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-attachment: scroll;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+/* Full‑page wrapper for the Movie form */
+.movie-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 40px;
+    font-family: Arial, sans-serif;
+}
+
+/* Form card */
+.movie-form {
+    width: 450px;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+    /* Title */
+    .movie-form h1 {
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    /* Labels */
+    .movie-form label {
+        display: block;
+        margin-bottom: 6px;
+        font-weight: bold;
+    }
+
+    /* Inputs and selects */
+    .movie-form input,
+    .movie-form select {
+        width: 100%;
+        padding: 8px;
+        margin-bottom: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+    }
+
+    /* Radio button group spacing */
+    .movie-form .radio-group {
+        margin-bottom: 15px;
+    }
+
+    /* Submit button */
+    .movie-form button {
+        width: 100%;
+        padding: 10px;
+        background: #4a6cf7;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        cursor: pointer;
+    }
+
+        .movie-form button:hover {
+            background: #3a57d6;
+        }
+
+.radio-inline {
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+}
+.site-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    color: white;
+    text-align: center;
+    padding: 12px 0;
+    z-index: 1000;
+}
