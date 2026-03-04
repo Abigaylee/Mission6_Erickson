@@ -25,10 +25,12 @@ namespace Mission6_Erickson.Controllers
             return View();
         }
         [HttpGet]
-        public IActionResult MovieForm() 
-        { 
+        public IActionResult MovieForm()
+        {
+            ViewBag.Categories = _context.Categories.ToList();
             return View();
         }
+
 
         [HttpPost]
         public IActionResult MovieForm(Movie response)
@@ -43,6 +45,57 @@ namespace Mission6_Erickson.Controllers
 
             return View("Confirmation", response);
         }
+        public IActionResult MovieList()
+        {
+            var movies = _context.Movies
+                .Include(m => m.Category)
+                .ToList();
+
+            return View(movies);
+        }
+        public IActionResult Categories()
+        {
+            var categories = _context.Categories.ToList();
+            return View(categories);
+        }
+         [HttpGet]
+        public IActionResult Edit(int id) 
+        { 
+            var recordToEdit = _context.Movies
+                .Single(x => x.MovieId == id); 
+            ViewBag.Categories = _context.Categories.ToList(); 
+            return View("MovieForm", recordToEdit); 
+        }
+
+        [HttpPost]
+        public IActionResult Edit(Movie UpdatedInfo)
+        {
+            _context.Update(UpdatedInfo);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieList");
+        }
+
+        [HttpGet]
+        public IActionResult Delete(int id)
+        {
+            var recordToDelete = _context.Movies
+                .Single(x => x.MovieId == id);
+
+            return View(recordToDelete);
+     
+        }
+
+        [HttpPost]
+        public IActionResult Delete(Movie UpdatedInfo)
+        {
+            _context.Movies.Remove(UpdatedInfo);
+            _context.SaveChanges();
+
+            return RedirectToAction("MovieList");
+        }
+
+
 
     }
 }

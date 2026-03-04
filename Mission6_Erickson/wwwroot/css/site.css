@@ -1,22 +1,28 @@
-﻿html {
+﻿
+/* Base font size for small screens */
+html {
   font-size: 14px;
 }
 
+/* Increase font size on medium+ screens for better readability */
 @media (min-width: 768px) {
   html {
     font-size: 16px;
   }
 }
 
+/* Custom focus styling for buttons, links, inputs, and checkboxes */
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
   box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
+/* Ensure the page takes full height and positions footer correctly */
 html {
   position: relative;
   min-height: 100%;
 }
 
+/* Background image and spacing for the entire page */
 body {
     margin-bottom: 60px;
     background-image: url('../images/download (25).jpg');
@@ -26,11 +32,13 @@ body {
     background-attachment: scroll;
 }
 
+/* Placeholder styling inside floating form controls */
 .form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
   color: var(--bs-secondary-color);
   text-align: end;
 }
 
+/* Placeholder alignment when input is focused */
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
@@ -92,15 +100,19 @@ body {
         cursor: pointer;
     }
 
+        /* Hover effect for submit button */
         .movie-form button:hover {
             background: #3a57d6;
         }
 
+/* Inline radio buttons with spacing */
 .radio-inline {
     display: inline-flex;
     gap: 20px;
     align-items: center;
 }
+
+/* Footer fixed to bottom of page */
 .site-footer {
     position: fixed;
     bottom: 0;
@@ -111,3 +123,46 @@ body {
     padding: 12px 0;
     z-index: 1000;
 }
+
+/* Delete page wrapper centered vertically and horizontally */
+.delete-page {
+    height: 100vh; /* full screen height */
+    display: flex;
+    justify-content: center; /* center horizontally */
+    align-items: center; /* center vertically */
+}
+
+/* Center content inside delete box */
+.delete-box {
+    text-align: center;
+}
+
+/* Delete title styling */
+.delete-title {
+    color: white;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Delete form layout */
+.delete-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Row for side-by-side buttons */
+.button-row {
+    display: flex;
+    flex-direction: row; /* horizontal layout */
+    gap: 30px; /* space between buttons */
+    margin-top: 20px;
+}
+
+/* Shared button styling for delete + cancel */
+.delete-btn,
+.cancel-btn {
+    width: 200px;
+    font-size: 1.2rem;
+}
+

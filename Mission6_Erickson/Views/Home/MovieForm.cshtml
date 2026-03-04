@@ -3,26 +3,48 @@
 *@
 @{
 }
+
+<!-- This view receives a single Movie object -->
  @model Movie
+
+<!-- Page wrapper for centering and styling the form -->
  <div class="movie-page">
+
+    <!-- Main movie form -->
     <form method="post" class="movie-form">
+
+        <!-- Form title -->
         <h1>Movie Form</h1>
+
+        <!-- Movie Title input -->
         <label for="Title">Title</label>
         <input id="Title" name="Title" type="text" required />
         <br />
 
-        <label for="Category">Category</label>
-        <input id="Category" name="Category" type="text" required />
+        <!-- Category dropdown populated from ViewBag.Categories -->
+        <label for="CategoryId">Category</label>
+        <select id="CategoryId" name="CategoryId" required>
+            @foreach (var c in ViewBag.Categories)
+            {
+
+                <!-- Each category becomes an option -->
+                <option value="@c.CategoryId">@c.CategoryName</option>
+            }
+        </select>
+
         <br />
 
+        <!-- Release year input -->
         <label for="Year">Year</label>
         <input id="Year" name="Year" type="number" required />
         <br />
 
+        <!-- Director input -->
         <label for="Director">Director</label>
         <input id="Director" name="Director" type="text" required />
         <br />
 
+        <!-- Rating dropdown -->
         <label for="Rating">Rating</label> 
         <select id="Rating" name="Rating" required> 
             <option value="">-- Select Rating --</option> 
@@ -33,22 +55,39 @@
         </select>
         <br />
 
+        <!-- Edited radio buttons -->
         <label>Edited</label>
         <div class="radio-inline">
         <input type="radio" id="EditedYes" name="Edited" value="true" />
         <label for="EditedYes">Yes</label>
 
-        <input type="radio" id="EditedNo" name="Edited" value="False" />
+        <input type="radio" id="EditedNo" name="Edited" value="false" />
         <label for="EditedNo">No</label>
         </div>
         <br />
+
+        <!-- Copied to Plex radio buttons -->
+        <label>Copied To Plex</label>
+        <div class="radio-inline">
+            <input type="radio" id="CopiedToPlexYes" name="CopiedToPlex" value="true" />
+            <label for="CopiedToPlexYes">Yes</label>
+
+            <input type="radio" id="CopiedToPlexNo" name="CopiedToPlex" value="false" />
+            <label for="CopiedToPlexNo">No</label>
+        </div>
+        <br />
+
+        <!-- Lent To input -->
         <label for="LentTo"> Lent To</label>
         <input id="LentTo" name="LentTo" type="text" />
         <br />
 
+        <!-- Notes input with max length -->
         <label for="Notes">Notes</label>
         <input id="Notes" name="Notes" type="text" maxlength="25" />
         <br />
+
+        <!-- Submit button -->
         <button type="submit">Save</button> 
     </form>
 </div>
